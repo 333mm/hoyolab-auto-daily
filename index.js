@@ -228,7 +228,7 @@ for (const index in cookies) {
   await run(cookies[index], games[index])
 }
 
-if (discordWebhook && URL.canParse(discordWebhook)) {
+if (hasErrors && discordWebhook && URL.canParse(discordWebhook)) {
   await discordWebhookSend()
 }
 
