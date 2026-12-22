@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Fetches Genshin resin from HoYoLAB Real-Time Notes and records
-// stamina-state.json. The file is only rewritten when the predicted
-// full time moves materially, so scheduled runs rarely create commits.
+// stamina-state.json. The file is rewritten when the predicted full
+// time moves materially, or as a freshness heartbeat once the previous
+// checked_at is over two hours old, so readers can tell how fresh the
+// value is even when scheduled runs are thinned by GitHub.
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 
@@ -48,7 +50,9 @@ function writeState(state) {
   const sameFull = prev && state.full_at && prev.full_at &&
     Math.abs(Date.parse(state.full_at) - Date.parse(prev.full_at)) < 10 * 60 * 1000
   const sameError = prev && state.error && prev.error === state.error
-  if (sameFull || sameError) {
+  const stale = !prev?.checked_at ||
+    Date.now() - Date.parse(prev.checked_at) > 2 * 60 * 60 * 1000
+  if ((sameFull && !stale) || sameError) {
     console.log('No material change; state file left as-is.')
     return
   }
