@@ -1,7 +1,7 @@
 import json, os, urllib.request, pathlib
 
 API = "https://hoyo-codes.seria.moe/codes?game={}"
-GAMES = {"genshin": "原神", "hyg": "プチプラネット"}
+GAMES = {"genshin": "⚔️ 原神", "hyg": "🪐 プチプラネット"}
 STATE = pathlib.Path(__file__).parent / "state.json"
 
 def fetch(game):
@@ -25,7 +25,7 @@ def main():
         seen = set(state.get(game, []))
         new = [c for c in codes if c["code"] not in seen]
         if new and not first:
-            lines = [f"🎁 {label}の新しいコードだよ！"]
+            lines = [f"🎁 【{label}】新しいコードだよ！"]
             for c in new:
                 lines.append(f"`{c['code']}`" + (f" — {c['rewards']}" if c.get("rewards") else ""))
             send("\n".join(lines))
