@@ -1,8 +1,5 @@
 {
   "game": "genshin",
-  "current": 149,
-  "max": 200,
-  "regen_seconds_per_unit": 480,
-  "checked_at": "2026-12-25T08:52:15.399Z",
-  "full_at": "2026-12-25T15:37:49.399Z"
+  "checked_at": "2026-12-25T16:26:21.811Z",
+  "error": "retcode_-100"
 }
