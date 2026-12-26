@@ -2,6 +2,10 @@ import json, os, urllib.request, pathlib
 
 API = "https://hoyo-codes.seria.moe/codes?game={}"
 GAMES = {"genshin": "⚔️ 原神", "hyg": "🪐 プチプラネット"}
+REDEEM = {
+    "genshin": "https://genshin.hoyoverse.com/ja/gift?code={}",
+    "hyg": "https://planet.hoyoverse.com/ja-jp/redeem?code={}",
+}
 STATE = pathlib.Path(__file__).parent / "state.json"
 
 def fetch(game):
@@ -27,7 +31,7 @@ def main():
         if new and not first:
             lines = [f"🎁 【{label}】新しいコードだよ！"]
             for c in new:
-                lines.append(f"`{c['code']}`" + (f" — {c['rewards']}" if c.get("rewards") else ""))
+                lines.append(f"[`{c['code']}`]({REDEEM[game].format(c['code'])})" + (f" — {c['rewards']}" if c.get("rewards") else ""))
             send("\n".join(lines))
         state[game] = sorted(seen | {c["code"] for c in codes})
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))
